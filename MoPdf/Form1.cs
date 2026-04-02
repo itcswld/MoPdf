@@ -428,7 +428,7 @@ namespace MoPdf
                         canvas.AddXObject(xobj, 0, 0);
                     newDoc.Close();
                     // Extract text from the generated file
-                    ExtractedText(destFileName);
+                    ExtractText(destFileName);
                     Directory.GetFiles(outFolder, "tmp*").ToList().ForEach(File.Delete);
                    }
             }
@@ -441,7 +441,7 @@ namespace MoPdf
             foreach (var f in Directory.GetFiles(outDir, "*.pdf")) this.lstFiles.Items.Add(Path.GetFileName(f), true);
         }
 
-        public static void ExtractedText(string filePath)
+        public static void ExtractText(string filePath)
         {
             string targetLabel = "訂單編號:";
             string extractedText = "";
