@@ -257,7 +257,7 @@ namespace MoPdf
             Controls.Add(lstMissing);
             Controls.Add(btnPrint);
             Name = "Form1";
-            Text = "MoPdf";
+            Text = "MoPdf v1.1";
             ResumeLayout(false);
             PerformLayout();
         }

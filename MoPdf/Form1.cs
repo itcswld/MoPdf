@@ -1,3 +1,6 @@
+using iText.Kernel.Pdf;
+using iText.Kernel.Pdf.Canvas.Parser;
+using iText.Kernel.Pdf.Canvas.Parser.Listener;
 using iText.Layout.Element;
 using System;
 using System.Diagnostics;
@@ -6,6 +9,7 @@ using System.Drawing.Printing;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using static MoPdf.Config;
 
@@ -183,7 +187,7 @@ namespace MoPdf
                 // Write to file
                 File.WriteAllText(cfg, jsonString);
 
-                MessageBox.Show(this, "Config file mp_config.json not found.", "Config", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "Config file config.json not found.", "Config", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -395,19 +399,7 @@ namespace MoPdf
         {
             // Use iText7 to open (with password if provided), iterate pages, split each page into two A5 PDFs
             // Extract text and find EC_NO prefix "訂單編號:" followed by allowed chars [A-Za-z0-9_-]+
-            try
-            {
-                if (!string.IsNullOrEmpty(password) && !string.IsNullOrEmpty(outFolder))
-                {
-                    // save the password to txtPasswrod.txt as requested and read from it for decryption
-                    var pwFile = Path.Combine(outFolder, "txtPasswrod.txt");
-                    File.WriteAllText(pwFile, password);
-                    // read back
-                    password = File.ReadAllText(pwFile).Trim();
-                }
-            }
-            catch { }
-
+           
             using var pdfReader = new iText.Kernel.Pdf.PdfReader(pdfPath, new iText.Kernel.Pdf.ReaderProperties().SetPassword(string.IsNullOrEmpty(password) ? null : System.Text.Encoding.Default.GetBytes(password)));
             using var pdfDoc = new iText.Kernel.Pdf.PdfDocument(pdfReader);
             int total = pdfDoc.GetNumberOfPages();
@@ -436,26 +428,9 @@ namespace MoPdf
                         canvas.AddXObject(xobj, 0, 0);
                     newDoc.Close();
                     // Extract text from the generated file
-                    string ec = ExtractEcNo(destFileName);
-                    if (string.IsNullOrEmpty(ec)) ec = Path.GetFileNameWithoutExtension(destFileName);
-                    var finalName = Path.Combine(outFolder, ec + ".pdf");
-                    try
-                    {
-                        // If final exists, overwrite it
-                        if (File.Exists(finalName)) File.Delete(finalName);
-                        File.Move(destFileName, finalName);
-                    }
-                    catch
-                    {
-                        // fallback: try copy-overwrite
-                        try
-                        {
-                            File.Copy(destFileName, finalName, true);
-                            if (File.Exists(destFileName)) File.Delete(destFileName);
-                        }
-                        catch { }
-                    }
-                }
+                    ExtractedText(destFileName);
+                    Directory.GetFiles(outFolder, "tmp*").ToList().ForEach(File.Delete);
+                   }
             }
         }
 
@@ -466,24 +441,40 @@ namespace MoPdf
             foreach (var f in Directory.GetFiles(outDir, "*.pdf")) this.lstFiles.Items.Add(Path.GetFileName(f), true);
         }
 
-        private string ExtractEcNo(string pdfFile)
+        public static void ExtractedText(string filePath)
         {
+            string targetLabel = "訂單編號:";
+            string extractedText = "";
+
             try
             {
-                using var reader = new iText.Kernel.Pdf.PdfReader(pdfFile);
-                using var doc = new iText.Kernel.Pdf.PdfDocument(reader);
-                var strategy = new iText.Kernel.Pdf.Canvas.Parser.Listener.SimpleTextExtractionStrategy();
-                var text = new System.Text.StringBuilder();
-                for (int i = 1; i <= doc.GetNumberOfPages(); i++)
+                // 1. Read the PDF and extract text from the first page
+                using (PdfReader reader = new PdfReader(filePath))
+                using (PdfDocument pdfDoc = new PdfDocument(reader))
                 {
-                    var p = iText.Kernel.Pdf.Canvas.Parser.PdfTextExtractor.GetTextFromPage(doc.GetPage(i), strategy);
-                    text.AppendLine(p);
+                    // We usually only need the first page for order numbers
+                    ITextExtractionStrategy strategy = new SimpleTextExtractionStrategy();
+                    extractedText = PdfTextExtractor.GetTextFromPage(pdfDoc.GetPage(1), strategy);
                 }
-                var m = System.Text.RegularExpressions.Regex.Match(text.ToString(), "訂單編號:([A-Za-z0-9_-]+)");
-                if (m.Success) return m.Groups[1].Value;
+
+                // 2. Locate the ID using Regex
+                // This looks for the label and captures everything until the next newline or space
+                var match = Regex.Match(extractedText, $@"{targetLabel}\s*([A-Za-z0-9\-]+)");
+
+                if (match.Success)
+                {
+                    string orderId = match.Groups[1].Value.Trim();
+                    string directory = Path.GetDirectoryName(filePath);
+                    string extension = Path.GetExtension(filePath);
+                    string newPath = Path.Combine(directory, $"{orderId}{extension}");
+
+                    // 3. Rename the file
+                    if (!File.Exists(newPath)) File.Move(filePath, newPath);
+
+                }
+               
             }
-            catch { }
-            return string.Empty;
+            catch {}
         }
 
         private void lstMissing_KeyDown(object sender, KeyEventArgs e)
