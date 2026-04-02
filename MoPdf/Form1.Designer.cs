@@ -95,7 +95,7 @@ namespace MoPdf
             // btnBrowseOut
             // 
             btnBrowseOut.Image = Properties.Resources.folder_open_24dp_666666;
-            btnBrowseOut.Location = new Point(720, 48);
+            btnBrowseOut.Location = new Point(649, 54);
             btnBrowseOut.Name = "btnBrowseOut";
             btnBrowseOut.Size = new Size(57, 26);
             btnBrowseOut.TabIndex = 7;
@@ -104,7 +104,7 @@ namespace MoPdf
             // btnSearch
             // 
             btnSearch.Image = Properties.Resources.search_24dp_666666;
-            btnSearch.Location = new Point(320, 88);
+            btnSearch.Location = new Point(295, 92);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(49, 26);
             btnSearch.TabIndex = 10;
@@ -113,7 +113,7 @@ namespace MoPdf
             // btnSql
             // 
             btnSql.Image = Properties.Resources.search_24dp_666666;
-            btnSql.Location = new Point(720, 85);
+            btnSql.Location = new Point(649, 90);
             btnSql.Name = "btnSql";
             btnSql.Size = new Size(57, 26);
             btnSql.TabIndex = 13;
@@ -122,7 +122,7 @@ namespace MoPdf
             // btnPrint
             // 
             btnPrint.Image = Properties.Resources.print_24dp_666666;
-            btnPrint.Location = new Point(10, 555);
+            btnPrint.Location = new Point(10, 546);
             btnPrint.Name = "btnPrint";
             btnPrint.Size = new Size(120, 30);
             btnPrint.TabIndex = 18;
@@ -130,9 +130,9 @@ namespace MoPdf
             // 
             // txtOutput
             // 
-            txtOutput.Location = new Point(110, 50);
+            txtOutput.Location = new Point(85, 54);
             txtOutput.Name = "txtOutput";
-            txtOutput.Size = new Size(600, 23);
+            txtOutput.Size = new Size(554, 23);
             txtOutput.TabIndex = 6;
             // 
             // txtPassword
@@ -144,21 +144,21 @@ namespace MoPdf
             // 
             // txtSearch
             // 
-            txtSearch.Location = new Point(110, 90);
+            txtSearch.Location = new Point(85, 94);
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(200, 23);
             txtSearch.TabIndex = 9;
             // 
             // txtSql
             // 
-            txtSql.Location = new Point(519, 87);
+            txtSql.Location = new Point(448, 92);
             txtSql.Name = "txtSql";
             txtSql.Size = new Size(191, 23);
             txtSql.TabIndex = 12;
             // 
             // lblOutput
             // 
-            lblOutput.Location = new Point(37, 50);
+            lblOutput.Location = new Point(12, 54);
             lblOutput.Name = "lblOutput";
             lblOutput.Size = new Size(73, 20);
             lblOutput.TabIndex = 5;
@@ -174,7 +174,7 @@ namespace MoPdf
             // 
             // lblSearch
             // 
-            lblSearch.Location = new Point(37, 90);
+            lblSearch.Location = new Point(12, 94);
             lblSearch.Name = "lblSearch";
             lblSearch.Size = new Size(73, 20);
             lblSearch.TabIndex = 8;
@@ -183,18 +183,18 @@ namespace MoPdf
             // lblSql
             // 
             lblSql.BackColor = Color.Transparent;
-            lblSql.Location = new Point(445, 87);
+            lblSql.Location = new Point(368, 93);
             lblSql.Name = "lblSql";
-            lblSql.Size = new Size(68, 23);
+            lblSql.Size = new Size(76, 23);
             lblSql.TabIndex = 11;
-            lblSql.Text = "截單批次";
+            lblSql.Text = "截單批次：";
             // 
             // lstFiles
             // 
             lstFiles.CheckOnClick = true;
             lstFiles.Location = new Point(10, 168);
             lstFiles.Name = "lstFiles";
-            lstFiles.Size = new Size(600, 364);
+            lstFiles.Size = new Size(359, 364);
             lstFiles.TabIndex = 14;
             // 
             // btnSelectAll
@@ -217,16 +217,16 @@ namespace MoPdf
             // 
             // lstMissing
             // 
-            lstMissing.Location = new Point(631, 168);
+            lstMissing.Location = new Point(399, 168);
             lstMissing.Name = "lstMissing";
             lstMissing.SelectionMode = SelectionMode.MultiExtended;
-            lstMissing.Size = new Size(200, 364);
+            lstMissing.Size = new Size(307, 364);
             lstMissing.TabIndex = 17;
             lstMissing.KeyDown += lstMissing_KeyDown;
             // 
             // lblMissing
             // 
-            lblMissing.Location = new Point(631, 142);
+            lblMissing.Location = new Point(399, 142);
             lblMissing.Name = "lblMissing";
             lblMissing.Size = new Size(100, 20);
             lblMissing.TabIndex = 0;
@@ -236,7 +236,7 @@ namespace MoPdf
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(864, 597);
+            ClientSize = new Size(730, 593);
             Controls.Add(lblMissing);
             Controls.Add(btnImportPdf);
             Controls.Add(btnProcess);

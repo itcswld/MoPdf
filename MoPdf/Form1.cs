@@ -145,7 +145,7 @@ namespace MoPdf
             foreach (var f in Directory.GetFiles(outDir, "*.pdf"))
             {
                 if (Path.GetFileNameWithoutExtension(f).IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0)
-                    lst?.Items.Add(Path.GetFileName(f), false);
+                    lst?.Items.Add(Path.GetFileName(f), true);
             }
         }
 
@@ -186,8 +186,10 @@ namespace MoPdf
                 MessageBox.Show(this, "Config file mp_config.json not found.", "Config", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
+
             string conn = string.Empty;
             string sqlCmd = string.Empty;
+
             try
             {
                 var doc = JsonDocument.Parse(File.ReadAllText(cfg));
@@ -217,6 +219,7 @@ namespace MoPdf
                 MessageBox.Show(this, "Failed to read config: " + ex.Message, "Config", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
+            
 
             if (string.IsNullOrEmpty(conn) || string.IsNullOrEmpty(sqlCmd))
             {
@@ -256,7 +259,7 @@ namespace MoPdf
                     {
                         if (Path.GetFileNameWithoutExtension(f).IndexOf(fn, StringComparison.OrdinalIgnoreCase) >= 0)
                         {
-                            if (!foundList!.Items.Contains(fn)) foundList.Items.Add(Path.GetFileName(fn), false);
+                            if (!foundList!.Items.Contains(fn)) foundList.Items.Add(Path.GetFileName(fn), true);
                         }
                         else if (!missingList!.Items.Contains(fn)) missingList?.Items.Add(fn);
 
@@ -460,7 +463,7 @@ namespace MoPdf
         {
             if (string.IsNullOrEmpty(outDir) || !Directory.Exists(outDir)) return;
             this.lstFiles.Items.Clear();
-            foreach (var f in Directory.GetFiles(outDir, "*.pdf")) this.lstFiles.Items.Add(Path.GetFileName(f));
+            foreach (var f in Directory.GetFiles(outDir, "*.pdf")) this.lstFiles.Items.Add(Path.GetFileName(f), true);
         }
 
         private string ExtractEcNo(string pdfFile)
