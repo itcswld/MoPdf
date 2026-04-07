@@ -27,6 +27,7 @@ namespace MoPdf
                 this.txtOutput.Text = defaultOut;
                 try { if (!Directory.Exists(defaultOut)) Directory.CreateDirectory(defaultOut); } catch { }
             }
+            
         }
         private string importedPdfPath = string.Empty;
         // password will be read from txtPassword input
@@ -93,7 +94,6 @@ namespace MoPdf
                     // transformation: a=scale, b=0, c=0, d=scale, e=tx, f=ty
                     canvas.AddXObjectWithTransformationMatrix(bot.xobj, scale, 0, 0, scale, tx, ty);
                 }
-                // else leave bottom blank
             }
 
             pdf.Close();
@@ -108,8 +108,6 @@ namespace MoPdf
                 MessageBox.Show($"Imported: {importedPdfPath}");
             }
         }
-
-        // password file button removed; password is read from txtPassword input
 
         private void BtnBrowseOut_Click(object? sender, EventArgs e)
         {
@@ -263,7 +261,7 @@ namespace MoPdf
                     {
                         if (Path.GetFileNameWithoutExtension(f).IndexOf(fn, StringComparison.OrdinalIgnoreCase) >= 0)
                         {
-                            if (!foundList!.Items.Contains(fn)) foundList.Items.Add(Path.GetFileName(fn), true);
+                            if (!foundList!.Items.Contains(fn +".pdf")) foundList.Items.Add(Path.GetFileName(fn + ".pdf"), true);
                         }
                         else if (!missingList!.Items.Contains(fn)) missingList?.Items.Add(fn);
 
@@ -429,7 +427,7 @@ namespace MoPdf
                     newDoc.Close();
                     // Extract text from the generated file
                     ExtractText(destFileName);
-                    Directory.GetFiles(outFolder, "tmp*").ToList().ForEach(File.Delete);
+                    //Directory.GetFiles(outFolder, "tmp*").ToList().ForEach(File.Delete);
                    }
             }
         }
@@ -470,6 +468,7 @@ namespace MoPdf
 
                     // 3. Rename the file
                     if (!File.Exists(newPath)) File.Move(filePath, newPath);
+                    File.Delete(filePath);
 
                 }
                
