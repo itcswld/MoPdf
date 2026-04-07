@@ -254,7 +254,6 @@ namespace MoPdf
 
 
                 var outDir = this.txtOutput?.Text?.Trim() ?? outputFolder;
-                Console.WriteLine(requested.Count);
                 foreach (var fn in requested)
                 {
                     foreach (var f in Directory.GetFiles(outDir, "*.pdf"))
